@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ургенч Шифо Фарм — аптека в Ургенче · более 15 лет</title>
+<meta name="description" content="Аптека «Ургенч Шифо Фарм» на улице Абдульгази Бахадырхана, 178A в Ургенче. Более 15 лет заботимся о здоровье вашей семьи: сертифицированные лекарства, акции, консультация фармацевта, заказ и бронь лекарств.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FCFAF3;
+    --surface:#FFFFFF;
+    --ink:#12302D;
+    --muted:#53706C;
+    --teal:#0B857F;
+    --teal-bright:#15AEA6;
+    --teal-deep:#0A4A46;
+    --teal-tint:#DCF3F0;
+    --gold:#E3A72C;
+    --gold-deep:#B67C13;
+    --gold-tint:#F8E9C4;
+    --coral:#EF6C4D;
+    --coral-deep:#D24E2E;
+    --coral-tint:#FCE3DA;
+    --line:#E7DFCD;
+    --shadow:0 20px 44px -24px rgba(10,74,70,.4);
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+  img,svg,iframe{max-width:100%}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.13;font-weight:700;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+  .eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);display:inline-flex;align-items:center;gap:.6rem}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--gold);border-radius:2px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(252,250,243,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+  header.scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -20px rgba(10,74,70,.45)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:"Playfair Display",serif;font-weight:700;font-size:1.24rem}
+  .brand .mark{width:40px;height:40px;flex:none}
+  .brand small{display:block;font-family:"Manrope",sans-serif;font-weight:700;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-top:1px}
+  .nav-links{display:flex;align-items:center;gap:28px}
+  .nav-links a{font-size:.94rem;font-weight:600;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-links a.promo-link{color:var(--coral-deep)}
+  .call-btn{display:inline-flex;align-items:center;gap:9px;background:var(--teal);color:#fff;font-weight:700;font-size:.94rem;padding:11px 20px;border-radius:100px;transition:transform .2s,background .2s}
+  .call-btn:hover{background:var(--teal-deep);transform:translateY(-1px)}
+  .call-btn svg{width:16px;height:16px}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;color:var(--ink)}
+  .burger svg{width:26px;height:26px}
+
+  /* Hero */
+  .hero{position:relative;padding:70px 0 90px;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .open-pill{display:inline-flex;align-items:center;gap:9px;background:var(--teal-tint);color:var(--teal-deep);font-weight:700;font-size:.85rem;padding:7px 14px;border-radius:100px;margin-bottom:18px}
+  .open-pill .live{width:9px;height:9px;border-radius:50%;background:var(--teal-bright);box-shadow:0 0 0 0 rgba(21,174,166,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(21,174,166,.55)}70%{box-shadow:0 0 0 9px rgba(21,174,166,0)}100%{box-shadow:0 0 0 0 rgba(21,174,166,0)}}
+  .hero h1{font-size:clamp(2.4rem,5vw,4rem);margin:6px 0 20px}
+  .hero h1 em{font-style:italic;color:var(--teal)}
+  .hero p.lead{font-size:1.14rem;color:var(--muted);max-width:37ch;margin-bottom:30px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:#fff;font-weight:700;padding:15px 26px;border-radius:100px;box-shadow:var(--shadow);transition:transform .2s,background .2s}
+  .btn-primary:hover{transform:translateY(-2px);background:var(--teal-deep)}
+  .btn-primary svg{width:18px;height:18px}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);padding:15px 22px;border-radius:100px;border:1.5px solid var(--line);transition:border-color .2s,background .2s}
+  .btn-ghost:hover{border-color:var(--teal);background:var(--teal-tint)}
+  .hero-trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:32px;font-size:.9rem;color:var(--muted)}
+  .hero-trust span{display:inline-flex;align-items:center;gap:8px}
+  .hero-trust .dot{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .hero-art{position:relative;display:flex;justify-content:center;align-items:center}
+  .years-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:44px 40px;text-align:center;box-shadow:var(--shadow);width:100%;max-width:360px}
+  .years-card .ornament{width:96px;height:96px;margin:0 auto 18px;display:block}
+  .years-card .big{font-family:"Playfair Display",serif;font-size:4.6rem;font-weight:800;color:var(--teal);line-height:1}
+  .years-card .big sup{font-size:1.6rem;color:var(--gold);top:-1.6em}
+  .years-card .cap{font-weight:700;letter-spacing:.03em;margin-top:6px}
+  .years-card .sub{color:var(--muted);font-size:.92rem;margin-top:4px}
+  .years-card .divider{height:1px;background:var(--line);margin:22px 0}
+  .years-card .addr{font-size:.9rem;color:var(--muted);display:flex;gap:9px;justify-content:center;text-align:left}
+  .years-card .addr svg{width:17px;height:17px;color:var(--teal);flex:none;margin-top:2px}
+  .hero-tile{position:absolute;opacity:.5;pointer-events:none}
+  .hero-tile.t1{width:150px;height:150px;top:-38px;right:-30px}
+  .hero-tile.t2{width:120px;height:120px;bottom:-40px;left:-34px}
+
+  /* Value strip */
+  .strip{background:var(--teal-deep);color:#EAF7F5;padding:20px 0}
+  .strip .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;text-align:center}
+  .strip b{color:#fff}
+  .strip .item{display:inline-flex;align-items:center;gap:11px;font-size:.98rem}
+  .strip .item svg{width:20px;height:20px;color:var(--gold-tint);flex:none}
+
+  /* Section base */
+  section.block{padding:92px 0}
+  .sec-head{max-width:660px;margin-bottom:50px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-head h2{font-size:clamp(2rem,3.6vw,2.9rem);margin:18px 0 14px}
+  .sec-head p{color:var(--muted);font-size:1.08rem}
+
+  /* PROMOS */
+  .promos{background:linear-gradient(180deg,#FFF6F1,#FCFAF3)}
+  .promo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .promo{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px 26px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  .promo:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .promo::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:var(--coral-tint);z-index:0}
+  .promo.p2::after{background:var(--teal-tint)}
+  .promo.p3::after{background:var(--gold-tint)}
+  .promo>*{position:relative;z-index:1}
+  .badge{display:inline-flex;align-items:center;font-family:"Playfair Display",serif;font-weight:800;font-size:1.05rem;color:#fff;background:var(--coral);padding:8px 16px;border-radius:100px;margin-bottom:18px}
+  .promo.p2 .badge{background:var(--teal)}
+  .promo.p3 .badge{background:var(--gold-deep)}
+  .promo h3{font-size:1.28rem;margin-bottom:8px}
+  .promo p{color:var(--muted);font-size:.98rem}
+  .promo .term{margin-top:16px;font-size:.82rem;font-weight:600;color:var(--teal-deep);display:inline-flex;align-items:center;gap:7px}
+  .promo .term svg{width:15px;height:15px}
+  .promo-note{margin-top:26px;text-align:center;font-size:.9rem;color:var(--muted)}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about-copy p{color:var(--muted);margin-bottom:18px;font-size:1.05rem}
+  .about-copy p strong{color:var(--ink);font-weight:700}
+  .about-figures{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .fig{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px}
+  .fig .n{font-family:"Playfair Display",serif;font-size:2.4rem;font-weight:800;color:var(--teal);line-height:1}
+  .fig .l{color:var(--muted);font-size:.95rem;margin-top:8px}
+  .fig.accent{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .fig.accent .n{color:#fff}
+  .fig.accent .l{color:#CBEEEA}
+
+  /* Services */
+  .services{background:linear-gradient(180deg,var(--bg),#F4EFE1)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--teal-tint)}
+  .card .ic{width:54px;height:54px;border-radius:14px;background:var(--teal-tint);color:var(--teal);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+  .card .ic svg{width:26px;height:26px}
+  .card h3{font-size:1.22rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.98rem}
+
+  /* Categories */
+  .cat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .cat{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;font-weight:600;transition:border-color .2s,background .2s}
+  .cat:hover{border-color:var(--teal);background:var(--teal-tint)}
+  .cat .ci{width:40px;height:40px;flex:none;border-radius:10px;background:var(--gold-tint);color:var(--gold-deep);display:flex;align-items:center;justify-content:center}
+  .cat .ci svg{width:21px;height:21px}
+
+  /* Steps (how to order) */
+  .order{background:var(--teal-deep);color:#EAF7F5}
+  .order .eyebrow{color:var(--gold-tint)}
+  .order .eyebrow::before{background:var(--gold)}
+  .order h2{color:#fff}
+  .order .sec-head p{color:#BFDEDA}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:30px 26px}
+  .step .num{font-family:"Playfair Display",serif;font-size:2.6rem;font-weight:800;color:var(--gold-tint);line-height:1;margin-bottom:12px}
+  .step h3{color:#fff;font-size:1.24rem;margin-bottom:8px}
+  .step p{color:#BFDEDA;font-size:.98rem}
+  .order-cta{margin-top:34px;text-align:center}
+  .order-cta .btn-primary{background:var(--gold);color:var(--teal-deep)}
+  .order-cta .btn-primary:hover{background:#F0B94A}
+
+  /* Why us */
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .why{padding:28px 0;border-top:3px solid var(--gold);border-radius:2px}
+  .why h3{font-size:1.14rem;margin-bottom:8px;display:flex;align-items:baseline;gap:10px}
+  .why h3 .num{font-family:"Manrope",sans-serif;font-size:.8rem;font-weight:800;color:var(--gold-deep);letter-spacing:.05em}
+  .why p{color:var(--muted);font-size:.96rem}
+
+  /* FAQ */
+  .faq{background:linear-gradient(180deg,var(--bg),#F4EFE1)}
+  .faq-list{max-width:820px;margin:0 auto}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+  details[open]{border-color:var(--teal-tint)}
+  summary{list-style:none;cursor:pointer;padding:22px 24px;font-weight:700;font-size:1.06rem;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary .plus{width:26px;height:26px;flex:none;border-radius:50%;background:var(--teal-tint);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:1.3rem;line-height:1;transition:transform .25s}
+  details[open] summary .plus{transform:rotate(45deg);background:var(--teal);color:#fff}
+  details .ans{padding:0 24px 22px;color:var(--muted)}
+
+  /* Contact */
+  .contact{background:var(--teal-deep);color:#EAF7F5}
+  .contact .eyebrow{color:var(--gold-tint)}
+  .contact .eyebrow::before{background:var(--gold)}
+  .contact h2{color:#fff}
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:stretch}
+  .info-list{display:flex;flex-direction:column}
+  .info{display:flex;gap:16px;padding:22px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .info:last-child{border-bottom:0}
+  .info .ic{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:var(--gold-tint)}
+  .info .ic svg{width:22px;height:22px}
+  .info .lbl{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#9FCFCA;margin-bottom:3px}
+  .info .val{font-size:1.12rem;font-weight:700;color:#fff}
+  .info .val a{color:#fff}
+  .info .val a:hover{color:var(--gold-tint)}
+  .info small{color:#BFDEDA;font-weight:400;font-size:.92rem}
+  .map-box{border-radius:var(--radius);overflow:hidden;min-height:380px;border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow)}
+  .map-box iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+  .contact-cta{margin-top:30px}
+  .contact-cta .btn-primary{background:var(--gold);color:var(--teal-deep)}
+  .contact-cta .btn-primary:hover{background:#F0B94A}
+
+  /* Footer */
+  footer{background:#093F3B;color:#BFDEDA;padding:46px 0 30px}
+  .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center;padding-bottom:26px;border-bottom:1px solid rgba(255,255,255,.1)}
+  .foot-brand{display:flex;align-items:center;gap:12px;color:#fff;font-family:"Playfair Display",serif;font-size:1.18rem}
+  .foot-brand .mark{width:34px;height:34px}
+  .foot-contacts{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:.95rem}
+  .foot-contacts a:hover{color:#fff}
+  .foot-bottom{padding-top:22px;font-size:.85rem;color:#82AEA9;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+
+  /* Floating call bar — mobile only */
+  .mobile-call{display:none}
+  @media (max-width:640px){
+    .mobile-call{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      position:fixed;left:12px;right:12px;bottom:12px;z-index:60;
+      background:var(--teal);color:#fff;font-weight:700;font-size:1.02rem;
+      padding:16px;border-radius:100px;
+      box-shadow:0 12px 30px -8px rgba(10,74,70,.6);
+      padding-bottom:calc(16px + env(safe-area-inset-bottom));
+    }
+    .mobile-call:active{background:var(--teal-deep)}
+    .mobile-call svg{width:19px;height:19px}
+    .mobile-call.hidden{transform:translateY(140%);transition:transform .3s}
+  }
+
+  @media (max-width:960px){
+    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .cards,.promo-grid,.steps,.why-grid{grid-template-columns:1fr 1fr}
+    .cat-grid{grid-template-columns:1fr 1fr}
+    .hero-art{order:-1}
+    .years-card{max-width:340px;margin:0 auto}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .nav-links{position:fixed;inset:76px 0 auto 0;background:var(--bg);flex-direction:column;gap:0;padding:8px 18px 24px;border-bottom:1px solid var(--line);transform:translateY(-145%);transition:transform .35s;box-shadow:var(--shadow);max-height:calc(100vh - 76px);max-height:calc(100dvh - 76px);overflow-y:auto}
+    .nav-links.open{transform:translateY(0)}
+    .nav-links a{width:100%;padding:15px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+    .nav-links .call-btn{margin-top:14px;justify-content:center;width:100%;color:#fff;padding:15px 20px}
+    .burger{display:block}
+    .cards,.promo-grid,.steps,.why-grid,.about-figures{grid-template-columns:1fr}
+    .cat-grid{grid-template-columns:1fr 1fr;gap:12px}
+    .cat{padding:14px;font-size:.9rem;gap:10px}
+    .cat .ci{width:34px;height:34px}
+    .cat .ci svg{width:18px;height:18px}
+    section.block{padding:60px 0}
+    .hero{padding:34px 0 54px}
+    .hero h1{font-size:clamp(1.9rem,8.4vw,2.6rem)}
+    .hero p.lead{font-size:1.06rem;max-width:100%}
+    .hero-cta{width:100%}
+    .hero-cta .btn-primary,.hero-cta .btn-ghost{width:100%;justify-content:center}
+    .hero-tile{display:none}
+    .years-card{padding:36px 26px}
+    .years-card .big{font-size:3.9rem}
+    .sec-head{margin-bottom:36px}
+    .map-box,.map-box iframe{min-height:300px}
+    .foot-top,.foot-bottom{flex-direction:column;align-items:flex-start}
+    body{padding-bottom:84px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    .reveal{opacity:1;transform:none}
+    .open-pill .live{animation:none}
+  }
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}.mobile-call{display:none}</style></noscript>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="shifo-mark" viewBox="0 0 100 100">
+      <path d="M50 4 61 21 80 20 79 39 96 50 79 61 80 80 61 79 50 96 39 79 20 80 21 61 4 50 21 39 20 20 39 21Z" fill="#0B857F"/>
+      <path d="M50 16 58 28 72 28 71 42 84 50 71 58 72 72 58 71 50 84 42 71 28 72 28 58 16 50 28 42 28 28 42 28Z" fill="#E3A72C"/>
+      <rect x="44.5" y="32" width="11" height="36" rx="2.5" fill="#fff"/>
+      <rect x="32" y="44.5" width="36" height="11" rx="2.5" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Ургенч Шифо Фарм, на главную">
+      <svg class="mark"><use href="#shifo-mark"/></svg>
+      <span>Ургенч Шифо Фарм<small>Аптека · с 2009 года</small></span>
+    </a>
+    <nav class="nav-links" id="menu">
+      <a href="#promos" class="promo-link">Акции</a>
+      <a href="#about">О нас</a>
+      <a href="#services">Услуги</a>
+      <a href="#order">Как заказать</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contact">Контакты</a>
+      <a class="call-btn" href="tel:+998937527118">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        +998 93 752 71 18
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="open-pill"><span class="live"></span>Открыто сейчас · до 22:00</span>
+      <span class="eyebrow" style="display:block;margin-bottom:6px">Ургенч · ул. Абдульгази Бахадырхана, 178A</span>
+      <h1>Аптека, которой <em>доверяют</em> уже более 15&nbsp;лет</h1>
+      <p class="lead">Сертифицированные лекарства, выгодные акции и честный совет фармацевта. Заботимся о здоровье вашей семьи рядом с домом.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="tel:+998937527118">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Позвонить в аптеку
+        </a>
+        <a class="btn-ghost" href="#promos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+          Смотреть акции
+        </a>
+      </div>
+      <div class="hero-trust">
+        <span><span class="dot"></span>Более 15 лет работы</span>
+        <span><span class="dot"></span>Лицензированная аптека</span>
+        <span><span class="dot"></span>Консультация фармацевта</span>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <svg class="hero-tile t1" viewBox="0 0 100 100" aria-hidden="true"><use href="#shifo-mark"/></svg>
+      <svg class="hero-tile t2" viewBox="0 0 100 100" aria-hidden="true"><use href="#shifo-mark"/></svg>
+      <div class="years-card">
+        <svg class="ornament" viewBox="0 0 100 100" aria-hidden="true"><use href="#shifo-mark"/></svg>
+        <div class="big">15<sup>+</sup></div>
+        <div class="cap">лет рядом с вами</div>
+        <div class="sub">в Ургенче, на одном месте</div>
+        <div class="divider"></div>
+        <div class="addr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>ул. Абдульгази Бахадырхана, 178A, Ургенч</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STRIP -->
+<div class="strip">
+  <div class="wrap">
+    <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span><b>Сертифицированные</b> препараты</span></span>
+    <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span><b>Совет</b> фармацевта</span></span>
+    <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span><b>Заказ и бронь</b> лекарств</span></span>
+    <span class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg><span><b>Акции</b> каждый месяц</span></span>
+  </div>
+</div>
+
+<!-- PROMOS -->
+<section class="block promos" id="promos">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow" style="justify-content:center">Выгодно этот месяц</span>
+      <h2>Акции и специальные предложения</h2>
+      <p>Экономьте на том, что нужно каждый день. Полный список акций уточняйте у фармацевта или по телефону.</p>
+    </div>
+    <div class="promo-grid">
+      <div class="promo p1 reveal">
+        <span class="badge">−15%</span>
+        <h3>Витамины и иммунитет</h3>
+        <p>Скидка на весь ассортимент витаминов, минералов и добавок для всей семьи.</p>
+        <span class="term"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Весь месяц</span>
+      </div>
+      <div class="promo p2 reveal">
+        <span class="badge">−10%</span>
+        <h3>Пенсионерам каждый день</h3>
+        <p>Постоянная скидка держателям пенсионного удостоверения на большинство товаров.</p>
+        <span class="term"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Постоянно</span>
+      </div>
+      <div class="promo p3 reveal">
+        <span class="badge">2 + 1</span>
+        <h3>Товары для гигиены</h3>
+        <p>Купите два товара по уходу и гигиене — третий в подарок. Успейте до конца месяца.</p>
+        <span class="term"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/></svg>До конца месяца</span>
+      </div>
+    </div>
+    <p class="promo-note">*Акции показаны как пример. Актуальные условия и сроки уточняйте по телефону <a href="tel:+998937527118" style="color:var(--teal);font-weight:700">+998 93 752 71 18</a>.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="block" id="about">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <span class="eyebrow">О нашей аптеке</span>
+      <div class="sec-head" style="margin-bottom:26px"><h2>Небольшая аптека с большим опытом</h2></div>
+      <p>Уже <strong>более 15 лет</strong> «Ургенч Шифо Фарм» работает на одном месте — на улице Абдульгази Бахадырхана в Ургенче. За это время к нам привыкли целые семьи: заходят за лекарствами, за советом и просто потому, что здесь их знают.</p>
+      <p>Мы верим, что аптека — это не только полки с препаратами. Это место, где <strong>помогают разобраться</strong>: подсказать аналог, объяснить, как принимать лекарство, и по-честному сказать, когда достаточно простого средства.</p>
+      <p>Наши фармацевты всегда готовы ответить на вопросы. А если нужного лекарства нет в наличии — мы поможем его найти и заказать.</p>
+    </div>
+    <div class="about-figures reveal">
+      <div class="fig accent"><div class="n">15+</div><div class="l">лет непрерывной работы в Ургенче</div></div>
+      <div class="fig"><div class="n">100%</div><div class="l">сертифицированные препараты</div></div>
+      <div class="fig"><div class="n">1000+</div><div class="l">наименований в ассортименте</div></div>
+      <div class="fig"><div class="n">7/7</div><div class="l">открыты каждый день недели</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="block services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Что мы предлагаем</span>
+      <h2>Услуги аптеки</h2>
+      <p>Всё для здоровья вашей семьи — от повседневных лекарств до товаров по уходу.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg></div><h3>Лекарства</h3><p>Рецептурные и безрецептурные препараты от проверенных производителей.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Консультация фармацевта</h3><p>Подскажем аналог, объясним дозировку и совместимость лекарств.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h3>Заказ и бронь лекарств</h3><p>Нет в наличии? Найдём препарат под заказ или отложим для вас.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></svg></div><h3>Медицинские товары</h3><p>Изделия медицинского назначения, перевязочные и расходные материалы.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><circle cx="12" cy="12" r="10"/></svg></div><h3>Витамины и БАДы</h3><p>Витамины, минералы и добавки для поддержки здоровья круглый год.</p></div>
+      <div class="card reveal"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></div><h3>Мамам и малышам</h3><p>Товары по уходу, гигиена и всё необходимое для детей и взрослых.</p></div>
+    </div>
+
+    <div style="margin-top:44px" class="reveal">
+      <span class="eyebrow" style="margin-bottom:20px;display:inline-flex">Категории товаров</span>
+      <div class="cat-grid">
+        <div class="cat"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/></svg></span>Лекарства</div>
+        <div class="cat"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg></span>Витамины</div>
+        <div class="cat"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>Мама и малыш</div>
+        <div class="cat"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>Гигиена и уход</div>
+        <div class="cat"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></span>Давление и диагностика</div>
+        <div class="cat"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>Медтовары</div>
+        <div class="cat"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 2v2M5 2v2M11 8a4 4 0 0 1-8 0V4h8zM7 12v3a5 5 0 0 0 10 0v-1a3 3 0 0 1 6 0v1"/></svg></span>Травы и чаи</div>
+        <div class="cat"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>Косметика</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO ORDER -->
+<section class="block order" id="order">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Просто и удобно</span>
+      <h2>Как заказать или забронировать лекарство</h2>
+      <p>Не тратьте время на дорогу впустую — узнайте о наличии заранее.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">1</div><h3>Позвоните нам</h3><p>Скажите название лекарства или опишите, что нужно. Фармацевт проверит наличие.</p></div>
+      <div class="step reveal"><div class="num">2</div><h3>Мы отложим или закажем</h3><p>Если товар в наличии — отложим для вас. Если нет — найдём и привезём под заказ.</p></div>
+      <div class="step reveal"><div class="num">3</div><h3>Заберите в аптеке</h3><p>Приходите в удобное время на улицу Абдульгази Бахадырхана, 178A и заберите заказ.</p></div>
+    </div>
+    <div class="order-cta reveal">
+      <a class="btn-primary" href="tel:+998937527118">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Позвонить и заказать
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="block" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Почему выбирают нас</span>
+      <h2>Причины прийти именно к нам</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why reveal"><h3><span class="num">01</span>Опыт</h3><p>Более 15 лет мы помогаем жителям Ургенча заботиться о здоровье.</p></div>
+      <div class="why reveal"><h3><span class="num">02</span>Качество</h3><p>Работаем только с сертифицированными препаратами и надёжными поставщиками.</p></div>
+      <div class="why reveal"><h3><span class="num">03</span>Внимание</h3><p>Не просто продаём, а помогаем разобраться и подобрать нужное.</p></div>
+      <div class="why reveal"><h3><span class="num">04</span>Выгода</h3><p>Регулярные акции и постоянные скидки для наших покупателей.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="block faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <span class="eyebrow" style="justify-content:center">Полезно знать</span>
+      <h2>Частые вопросы</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal" open><summary>Можно ли забронировать лекарство заранее?<span class="plus">+</span></summary><div class="ans">Да. Позвоните нам, назовите препарат — мы проверим наличие и отложим его для вас. Так вы не приедете зря.</div></details>
+      <details class="reveal"><summary>Что делать, если нужного лекарства нет в наличии?<span class="plus">+</span></summary><div class="ans">Мы поможем найти препарат у поставщиков и закажем его. Обычно это занимает короткое время — точные сроки подскажет фармацевт по телефону.</div></details>
+      <details class="reveal"><summary>Можно ли получить консультацию по выбору препарата?<span class="plus">+</span></summary><div class="ans">Конечно. Наши фармацевты подскажут аналог, объяснят, как принимать лекарство, и помогут выбрать подходящее средство. Мы не заменяем врача, но всегда рады помочь советом.</div></details>
+      <details class="reveal"><summary>Как часто бывают акции и скидки?<span class="plus">+</span></summary><div class="ans">Акции проходят регулярно, а для пенсионеров действует постоянная скидка. Актуальные предложения смотрите в разделе «Акции» или уточняйте по телефону.</div></details>
+      <details class="reveal"><summary>Какие часы работы?<span class="plus">+</span></summary><div class="ans">Мы работаем ежедневно, без выходных, с 8:00 до 22:00. Адрес: город Ургенч, улица Абдульгази Бахадырхана, 178A.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head reveal" style="margin-bottom:44px">
+      <span class="eyebrow">Контакты и адрес</span>
+      <h2>Мы всегда рядом</h2>
+      <p style="color:#BFDEDA">Позвоните, чтобы уточнить наличие лекарства, узнать об акциях или задать вопрос фармацевту.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="info-list">
+          <div class="info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="lbl">Адрес</div><div class="val">ул. Абдульгази Бахадырхана, 178A</div><small>город Ургенч, Хорезмская область</small></div></div>
+          <div class="info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div><div class="lbl">Телефон</div><div class="val"><a href="tel:+998937527118">+998 93 752 71 18</a></div><small>звоните в рабочие часы</small></div></div>
+          <div class="info"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><div class="lbl">Часы работы</div><div class="val">Ежедневно, 8:00 – 22:00</div><small>без выходных</small></div></div>
+        </div>
+        <div class="contact-cta">
+          <a class="btn-primary" href="tel:+998937527118">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Позвонить сейчас
+          </a>
+        </div>
+      </div>
+      <div class="map-box reveal">
+        <iframe title="Карта: аптека на улице Абдульгази Бахадырхана 178A, Ургенч" src="https://maps.google.com/maps?q=Abdulgazi%20Bahadirxon%20178A%20Urganch&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand"><svg class="mark"><use href="#shifo-mark"/></svg>Ургенч Шифо Фарм</div>
+      <div class="foot-contacts">
+        <a href="tel:+998937527118">+998 93 752 71 18</a>
+        <span>ул. Абдульгази Бахадырхана, 178A, Ургенч</span>
+        <span>Ежедневно 8:00–22:00</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 «Ургенч Шифо Фарм». Все права защищены.</span>
+      <span>Заботимся о вашем здоровье более 15 лет</span>
+    </div>
+  </div>
+</footer>
+
+<a class="mobile-call" id="mobileCall" href="tel:+998937527118" aria-label="Позвонить в аптеку">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  Позвонить в аптеку
+</a>
+
+<script>
+  const header = document.getElementById('top');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('menu');
+  const mobileCall = document.getElementById('mobileCall');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+    mobileCall.classList.toggle('hidden', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open'); burger.setAttribute('aria-expanded', false);
+    mobileCall.classList.remove('hidden');
+  }));
+
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach((el,i) => { el.style.transitionDelay = (i % 3 * 0.07) + 's'; io.observe(el); });
+  } else {
+    reveals.forEach(el => el.classList.add('in'));
+  }
+</script>
+</body>
+</html>
